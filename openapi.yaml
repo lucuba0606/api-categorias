@@ -1,0 +1,663 @@
+openapi: "3.0.3"
+info:
+  title: API Categorias
+  description: Gestiona las categorias de un producto
+  contact:
+    name: Equipo de apis
+  license:
+    name: Propietaria
+  version: "1.0.0"
+servers:
+- url: http://localhost:18484
+  description: Desarrollo local
+security:
+- bearerAuth: []
+tags:
+- name: Categoria
+  description: Operaciones sobre categorias.
+paths:
+  /categorias:
+    description: Operaciones sobre la colección de categorias.
+    get:
+      tags:
+      - Categoria
+      summary: Listar categorias
+      description: Devuelve la lista de registros de categorias.
+      operationId: listCategorias
+      parameters:
+      - $ref: "#/components/parameters/Limit"
+      - $ref: "#/components/parameters/Offset"
+      responses:
+        "200":
+          description: Lista de categorias.
+          content:
+            application/json:
+              schema:
+                maxItems: 100
+                type: array
+                items:
+                  $ref: "#/components/schemas/CategoriaResponse"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+        "422":
+          $ref: "#/components/responses/UnprocessableContentError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+    post:
+      tags:
+      - Categoria
+      summary: Crear categoria
+      description: Crea un registro de categoria con los datos enviados y devuelve el registro creado.
+      operationId: createCategoria
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoriaRequest"
+        required: true
+      responses:
+        "201":
+          description: Categoria creado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoriaResponse"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+        "422":
+          $ref: "#/components/responses/UnprocessableContentError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+  /categorias/{categoriaId}:
+    description: Operaciones sobre un registro de categoria.
+    get:
+      tags:
+      - Categoria
+      summary: Obtener categoria por id
+      description: Devuelve el registro de categoria identificado por categoriaId.
+      operationId: getCategoria
+      parameters:
+      - $ref: "#/components/parameters/CategoriaId"
+      responses:
+        "200":
+          description: Detalle de categoria.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoriaResponse"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+        "422":
+          $ref: "#/components/responses/UnprocessableContentError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+    put:
+      tags:
+      - Categoria
+      summary: Actualizar categoria
+      description: Reemplaza todos los datos del registro de categoria identificado por categoriaId.
+      operationId: updateCategoria
+      parameters:
+      - $ref: "#/components/parameters/CategoriaId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoriaRequest"
+        required: true
+      responses:
+        "200":
+          description: Categoria actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoriaResponse"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+        "422":
+          $ref: "#/components/responses/UnprocessableContentError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+    delete:
+      tags:
+      - Categoria
+      summary: Eliminar categoria
+      description: Elimina el registro de categoria identificado por categoriaId.
+      operationId: deleteCategoria
+      parameters:
+      - $ref: "#/components/parameters/CategoriaId"
+      responses:
+        "204":
+          description: Categoria eliminado.
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+        "422":
+          $ref: "#/components/responses/UnprocessableContentError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+    patch:
+      tags:
+      - Categoria
+      summary: Actualizar categoria parcialmente
+      description: Actualiza solo los datos enviados del registro de categoria identificado por categoriaId.
+      operationId: patchCategoria
+      parameters:
+      - $ref: "#/components/parameters/CategoriaId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoriaPatchRequest"
+        required: true
+      responses:
+        "200":
+          description: Categoria actualizado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoriaResponse"
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "401":
+          $ref: "#/components/responses/UnauthorizedError"
+        "403":
+          $ref: "#/components/responses/ForbiddenError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+        "422":
+          $ref: "#/components/responses/UnprocessableContentError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/ServiceUnavailableError"
+components:
+  schemas:
+    ApiErrorResponse:
+      required:
+      - code
+      - detail
+      - status
+      type: object
+      properties:
+        status:
+          maximum: 599
+          minimum: 100
+          type: integer
+          description: Código HTTP del error.
+          format: int32
+          example: 404
+        code:
+          maxLength: 50
+          minLength: 1
+          pattern: "^[A-Z0-9_-]+$"
+          type: string
+          description: Código del error en el catálogo de QuarkMan.
+          example: QM-0005
+        detail:
+          maxLength: 1000
+          minLength: 1
+          pattern: "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+          type: string
+          description: Descripción del error.
+          example: El recurso solicitado no existe o no esta disponible
+        type:
+          maxLength: 2048
+          minLength: 1
+          pattern: "^(about:blank|https?://[^\\s?#]+)$"
+          type: string
+          description: URI que identifica el tipo de error. El ejemplo es la URL base; cada error agrega «/nombre-del-error».
+          example: about:blank
+        title:
+          maxLength: 200
+          minLength: 1
+          pattern: "^[^\\u0000-\\u001F\\u007F]*$"
+          type: string
+          description: Título corto del error.
+          example: Not Found
+        errorType:
+          type: string
+          description: Si el error es del request (FUNCTIONAL) o del servicio (TECHNICAL).
+          example: FUNCTIONAL
+          enum:
+          - FUNCTIONAL
+          - TECHNICAL
+        instance:
+          maxLength: 2048
+          minLength: 1
+          type: string
+          description: Ruta que produjo el error.
+          format: uri-reference
+          example: /categorias/3fa85f64-5717-4562-b3fc-2c963f66afa6
+        timestamp:
+          maxLength: 35
+          minLength: 20
+          pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$"
+          type: string
+          description: Momento del error.
+          example: "2026-10-12T14:30:00Z"
+        apiName:
+          maxLength: 100
+          minLength: 1
+          pattern: "^[^\\u0000-\\u001F\\u007F]*$"
+          type: string
+          description: Nombre de la API que respondió.
+          example: api-categorias
+        violations:
+          maxItems: 100
+          type: array
+          description: Errores por campo.
+          items:
+            type: object
+            properties:
+              field:
+                maxLength: 255
+                minLength: 1
+                pattern: "^[^\\u0000-\\u001F\\u007F]*$"
+                type: string
+                description: Campo que incumple la validación.
+                example: precio
+              message:
+                maxLength: 1000
+                minLength: 1
+                pattern: "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+                type: string
+                description: Motivo del incumplimiento.
+                example: debe ser mayor que 0
+              value:
+                maxLength: 1000
+                minLength: 0
+                pattern: "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+                type: string
+                description: Valor recibido.
+                example: "-5"
+        businessError:
+          type: object
+          properties:
+            code:
+              maxLength: 50
+              minLength: 1
+              pattern: "^[A-Z0-9_-]+$"
+              type: string
+              description: Código del error de negocio.
+              example: CATEGORIA_NO_ENCONTRADO
+            message:
+              maxLength: 1000
+              minLength: 1
+              pattern: "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+              type: string
+              description: Mensaje del error de negocio.
+              example: El registro de categoria no existe
+          description: Error de negocio.
+      description: Error devuelto por la API según RFC 9457 (application/problem+json).
+    CategoriaId:
+      maxLength: 36
+      minLength: 36
+      pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+      type: string
+      description: Identificador del registro de categoria.
+      example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+    CategoriaPatchRequest:
+      type: object
+      properties:
+        codigo:
+          maxLength: 50
+          minLength: 1
+          pattern: "^[A-Z0-9_]+$"
+          type: string
+          description: Propiedad «codigo» del registro de categoria.
+          example: CODIGO_1
+        nombre:
+          maxLength: 255
+          minLength: 1
+          pattern: "^[^\\u0000-\\u001F\\u007F]*$"
+          type: string
+          description: Propiedad «nombre» del registro de categoria.
+          example: Texto de ejemplo
+      description: Datos para actualizar parcialmente un registro de categoria; ningún campo es obligatorio.
+    CategoriaRequest:
+      required:
+      - codigo
+      type: object
+      properties:
+        codigo:
+          maxLength: 50
+          minLength: 1
+          pattern: "^[A-Z0-9_]+$"
+          type: string
+          description: Propiedad «codigo» del registro de categoria.
+          example: CODIGO_1
+        nombre:
+          maxLength: 255
+          minLength: 1
+          pattern: "^[^\\u0000-\\u001F\\u007F]*$"
+          type: string
+          description: Propiedad «nombre» del registro de categoria.
+          example: Texto de ejemplo
+      description: Datos para crear o reemplazar un registro de categoria.
+    CategoriaResponse:
+      required:
+      - codigo
+      type: object
+      properties:
+        id:
+          $ref: "#/components/schemas/CategoriaId"
+        codigo:
+          maxLength: 50
+          minLength: 1
+          pattern: "^[A-Z0-9_]+$"
+          type: string
+          description: Propiedad «codigo» del registro de categoria.
+          example: CODIGO_1
+        nombre:
+          maxLength: 255
+          minLength: 1
+          pattern: "^[^\\u0000-\\u001F\\u007F]*$"
+          type: string
+          description: Propiedad «nombre» del registro de categoria.
+          example: Texto de ejemplo
+      description: Datos de un registro de categoria devuelto por la API.
+  responses:
+    BadRequestError:
+      description: "Bad Request. El cuerpo, los parámetros o los headers no cumplen el formato o las validaciones."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiErrorResponse"
+          examples:
+            INVALID_REQUEST:
+              summary: Bad Request
+              value:
+                status: 400
+                code: QM-0001
+                detail: La solicitud contiene datos invalidos o mal formados
+                type: about:blank
+                title: Bad Request
+                errorType: FUNCTIONAL
+                instance: /categorias/3fa85f64-5717-4562-b3fc-2c963f66afa6
+                timestamp: "2026-10-12T14:30:00Z"
+                apiName: api-categorias
+                violations:
+                - field: precio
+                  message: debe ser mayor que 0
+                  value: "-5"
+            ARGUMENT_MISMATCH:
+              summary: Argumento incompatible
+              value:
+                status: 400
+                code: QM-0002
+                detail: El tipo o formato del argumento no es compatible con lo esperado
+                type: about:blank
+                title: Bad Request
+                errorType: FUNCTIONAL
+                instance: /categorias/3fa85f64-5717-4562-b3fc-2c963f66afa6
+                timestamp: "2026-10-12T14:30:00Z"
+                apiName: api-categorias
+    ConflictError:
+      description: "Conflict. La operación choca con el estado actual (por ejemplo, un registro duplicado)."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiErrorResponse"
+          examples:
+            CONFLICT:
+              summary: Conflict
+              value:
+                status: 409
+                code: QM-0008
+                detail: La solicitud no puede completarse debido a un conflicto
+                type: about:blank
+                title: Conflict
+                errorType: FUNCTIONAL
+                instance: /categorias/3fa85f64-5717-4562-b3fc-2c963f66afa6
+                timestamp: "2026-10-12T14:30:00Z"
+                apiName: api-categorias
+    ForbiddenError:
+      description: "Forbidden. El token es válido, pero no tiene el rol o permiso que pide la operación."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiErrorResponse"
+          examples:
+            FORBIDDEN:
+              summary: Forbidden
+              value:
+                status: 403
+                code: QM-0004
+                detail: No tienes permisos suficientes para acceder a este recurso
+                type: about:blank
+                title: Forbidden
+                errorType: FUNCTIONAL
+                instance: /categorias/3fa85f64-5717-4562-b3fc-2c963f66afa6
+                timestamp: "2026-10-12T14:30:00Z"
+                apiName: api-categorias
+    InternalServerError:
+      description: Internal Server Error. Falla inesperada en el servidor.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiErrorResponse"
+          examples:
+            UNEXPECTED:
+              summary: Internal Server Error
+              value:
+                status: 500
+                code: QM-0015
+                detail: Ocurrio un error interno inesperado en el servidor
+                type: about:blank
+                title: Internal Server Error
+                errorType: TECHNICAL
+                instance: /categorias/3fa85f64-5717-4562-b3fc-2c963f66afa6
+                timestamp: "2026-10-12T14:30:00Z"
+                apiName: api-categorias
+    NotFoundError:
+      description: Not Found. El recurso o el id de la ruta no existe.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiErrorResponse"
+          examples:
+            RESOURCE_NOT_FOUND:
+              summary: Not Found
+              value:
+                status: 404
+                code: QM-0005
+                detail: El recurso solicitado no existe o no esta disponible
+                type: about:blank
+                title: Not Found
+                errorType: FUNCTIONAL
+                instance: /categorias/3fa85f64-5717-4562-b3fc-2c963f66afa6
+                timestamp: "2026-10-12T14:30:00Z"
+                apiName: api-categorias
+    ServiceUnavailableError:
+      description: Service Unavailable. El servicio no está disponible por ahora.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiErrorResponse"
+          examples:
+            SERVICE_UNAVAILABLE:
+              summary: Service Unavailable
+              value:
+                status: 503
+                code: QM-0019
+                detail: "El servicio no esta disponible temporalmente, intente nuevamente mas tarde"
+                type: about:blank
+                title: Service Unavailable
+                errorType: TECHNICAL
+                instance: /categorias/3fa85f64-5717-4562-b3fc-2c963f66afa6
+                timestamp: "2026-10-12T14:30:00Z"
+                apiName: api-categorias
+    TooManyRequestsError:
+      description: Too Many Requests. El cliente superó el límite de solicitudes permitido (rate limit).
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiErrorResponse"
+          examples:
+            RATE_LIMIT:
+              summary: Too Many Requests
+              value:
+                status: 429
+                code: QM-0014
+                detail: Has excedido el numero maximo de solicitudes permitidas
+                type: about:blank
+                title: Too Many Requests
+                errorType: FUNCTIONAL
+                instance: /categorias/3fa85f64-5717-4562-b3fc-2c963f66afa6
+                timestamp: "2026-10-12T14:30:00Z"
+                apiName: api-categorias
+    UnauthorizedError:
+      description: Unauthorized. Falta el token o es inválido o está vencido.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiErrorResponse"
+          examples:
+            UNAUTHORIZED:
+              summary: Unauthorized
+              value:
+                status: 401
+                code: QM-0003
+                detail: Las credenciales de autenticacion son invalidas o han expirado
+                type: about:blank
+                title: Unauthorized
+                errorType: FUNCTIONAL
+                instance: /categorias/3fa85f64-5717-4562-b3fc-2c963f66afa6
+                timestamp: "2026-10-12T14:30:00Z"
+                apiName: api-categorias
+    UnprocessableContentError:
+      description: "Unprocessable Content. El formato es correcto, pero incumple una regla de negocio."
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ApiErrorResponse"
+          examples:
+            UNPROCESSABLE_ENTITY:
+              summary: Unprocessable Content
+              value:
+                status: 422
+                code: QM-0013
+                detail: La solicitud contiene errores semanticos que impiden su procesamiento
+                type: about:blank
+                title: Unprocessable Content
+                errorType: FUNCTIONAL
+                instance: /categorias/3fa85f64-5717-4562-b3fc-2c963f66afa6
+                timestamp: "2026-10-12T14:30:00Z"
+                apiName: api-categorias
+            POSTCONDITION_FAILED:
+              summary: Postcondición no cumplida
+              value:
+                status: 422
+                code: QM-0022
+                detail: Una condicion posterior de negocio no se cumplio
+                type: about:blank
+                title: Unprocessable Content
+                errorType: FUNCTIONAL
+                instance: /categorias/3fa85f64-5717-4562-b3fc-2c963f66afa6
+                timestamp: "2026-10-12T14:30:00Z"
+                apiName: api-categorias
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      description: Cantidad máxima de registros que devuelve la lista.
+      required: false
+      schema:
+        maximum: 100
+        minimum: 1
+        type: integer
+        format: int32
+        default: 20
+      example: 20
+    Offset:
+      name: offset
+      in: query
+      description: Cantidad de registros que se omiten al inicio de la lista.
+      required: false
+      schema:
+        maximum: 100000
+        minimum: 0
+        type: integer
+        format: int32
+        default: 0
+      example: 0
+    CategoriaId:
+      name: categoriaId
+      in: path
+      description: Identificador del registro de categoria.
+      required: true
+      schema:
+        $ref: "#/components/schemas/CategoriaId"
+      example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+  securitySchemes:
+    bearerAuth:
+      type: http
+      description: Token de acceso JWT (JWS) requerido en todos los endpoints. Debe validarse según las recomendaciones de RFC8725.
+      scheme: bearer
+      bearerFormat: JWT
+x-qm-api-type: ws
+x-qm-api-id: api-categorias
